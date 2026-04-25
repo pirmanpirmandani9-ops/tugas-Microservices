@@ -1,0 +1,16 @@
+{
+    "name": "consumer",
+    "version": "1.0.0",
+    "description": "Consumer for UTS Microservices",
+    "main": "worker.js",
+    "scripts": {
+      "start": "node worker.js"
+    },
+    "dependencies": {
+      "stompit": "^1.0.0"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs"
+  }

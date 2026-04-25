@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pendaftaran UMUKA</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input, select, button { width: 100%; padding: 10px; margin: 8px 0; }
+        button { background: #28a745; color: white; border: none; cursor: pointer; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h2>📝 Form Pendaftaran UMUKA</h2>
+    <form id="registerForm">
+        <input type="text" name="name" placeholder="Nama Lengkap" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="prodi" required>
+            <option value="">Pilih Prodi</option>
+            <option value="Informatika">Informatika</option>
+            <option value="Sistem Informasi">Sistem Informasi</option>
+            <option value="Teknik Komputer">Teknik Komputer</option>
+        </select>
+        <button type="submit">Daftar</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('registerForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            const res = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await res.json();
+            const div = document.getElementById('result');
+            if (res.ok) {
+                div.innerHTML = `<div class="success">✅ ${result.message}</div>`;
+                e.target.reset();
+            } else {
+                div.innerHTML = `<div class="error">❌ ${result.error || 'Gagal'}</div>`;
+            }
+        };
+    </script>
+</body>
+</html>
